@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roboflow Detector</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <strong>Roboflow Detector</strong>
+      <span id="keyStatus" class="badge">Loading…</span>
+    </div>
+
+    <div class="controls">
+      <div class="model-inputs">
+        <input id="modelId" type="text" placeholder="Model ID" title="Model / Project ID" />
+        <span class="slash">/</span>
+        <input id="version" type="text" placeholder="ver" title="Version number (e.g. 1)" />
+      </div>
+
+      <label class="slider-wrap" title="Confidence threshold">
+        <span>Conf: <b id="confValue">40%</b></span>
+        <input id="confSlider" type="range" min="1" max="99" value="40" />
+      </label>
+
+      <label class="btn btn-primary" for="fileInput">Upload Image</label>
+      <input id="fileInput" type="file" accept="image/*" hidden />
+
+      <button id="downloadBtn" class="btn" type="button" disabled>Download</button>
+    </div>
+  </header>
+
+  <div id="messageBar" class="message hidden"></div>
+
+  <main class="container">
+    <div id="dropzone" class="stage">
+      <div id="emptyState" class="empty">
+        <h2>Drop or upload an image</h2>
+        <p>Click <b>Upload Image</b>, drag a file here, or press <b>Ctrl+V</b> to paste.</p>
+        <label class="btn btn-primary" for="fileInput">Choose Image</label>
+      </div>
+
+      <canvas id="canvas" class="hidden"></canvas>
+
+      <div id="loader" class="loader hidden">
+        <div class="spinner"></div>
+        <span>Detecting…</span>
+      </div>
+    </div>
+
+    <section id="resultsBar" class="results hidden">
+      <div class="results-head">
+        <span id="summaryText">0 detections</span>
+        <button id="toggleJsonBtn" class="btn btn-sm" type="button">Show JSON</button>
+      </div>
+      <div id="detectionChips" class="chips"></div>
+      <pre id="jsonBox" class="json hidden"></pre>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

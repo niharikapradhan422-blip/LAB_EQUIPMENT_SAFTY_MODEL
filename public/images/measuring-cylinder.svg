@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="46%" r="65%">
+      <stop offset="0%" stop-color="#132A45"/>
+      <stop offset="55%" stop-color="#0B1726"/>
+      <stop offset="100%" stop-color="#07111F"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="55%" r="36%">
+      <stop offset="0%" stop-color="#21D49A" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#20B8FF" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#07111F" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8FA4B9" stop-opacity="0.34"/>
+      <stop offset="16%" stop-color="#E6F7FF" stop-opacity="0.28"/>
+      <stop offset="32%" stop-color="#10253A" stop-opacity="0.18"/>
+      <stop offset="72%" stop-color="#0B1726" stop-opacity="0.25"/>
+      <stop offset="88%" stop-color="#28D9E8" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#21D49A" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="liquid" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#11697A" stop-opacity="0.72"/>
+      <stop offset="30%" stop-color="#28D9E8" stop-opacity="0.52"/>
+      <stop offset="75%" stop-color="#21D49A" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#14806A" stop-opacity="0.78"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#20B8FF" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#E6F9FF" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#21D49A" stop-opacity="0.7"/>
+    </linearGradient>
+    <linearGradient id="baseGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1A2F48"/>
+      <stop offset="35%" stop-color="#2B4B6B"/>
+      <stop offset="75%" stop-color="#132539"/>
+      <stop offset="100%" stop-color="#21D49A" stop-opacity="0.55"/>
+    </linearGradient>
+    <filter id="softBlur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <ellipse cx="400" cy="360" rx="280" ry="200" fill="url(#glow)"/>
+  <!-- Floor reflection -->
+  <ellipse cx="400" cy="508" rx="145" ry="20" fill="#040A14" opacity="0.75" filter="url(#softBlur)"/>
+  <ellipse cx="400" cy="504" rx="115" ry="12" fill="#21D49A" opacity="0.16" filter="url(#softBlur)"/>
+
+  <!-- Hexagonal weighted base -->
+  <polygon points="315,495 345,480 455,480 485,495 458,512 342,512" fill="url(#baseGrad)" stroke="#28D9E8" stroke-opacity="0.35" stroke-width="1.5"/>
+  <polygon points="345,480 455,480 468,493 332,493" fill="#20B8FF" opacity="0.12"/>
+
+  <!-- Cylinder shadow inside glass -->
+  <rect x="356" y="102" width="88" height="384" rx="6" fill="#081422" opacity="0.55"/>
+
+  <!-- Liquid body -->
+  <rect x="358" y="248" width="84" height="236" fill="url(#liquid)"/>
+  <!-- Meniscus surface -->
+  <ellipse cx="400" cy="248" rx="42" ry="8.5" fill="#21D49A" fill-opacity="0.28" stroke="#7BF3D3" stroke-width="1.6" stroke-opacity="0.85"/>
+  <path d="M358,248 Q400,260 442,248" fill="none" stroke="#B6FFF0" stroke-width="1.8" stroke-opacity="0.9"/>
+
+  <!-- Glass cylinder body -->
+  <rect x="356" y="102" width="88" height="384" fill="url(#glass)" stroke="url(#rim)" stroke-width="2" stroke-opacity="0.75"/>
+
+  <!-- Specular vertical highlights -->
+  <rect x="366" y="114" width="9" height="356" rx="4" fill="#FFFFFF" opacity="0.2"/>
+  <rect x="379" y="114" width="3" height="356" rx="1.5" fill="#D4F5FF" opacity="0.14"/>
+  <rect x="431" y="114" width="5" height="356" rx="2.5" fill="#21D49A" opacity="0.38"/>
+
+  <!-- Pour spout / flared lip -->
+  <path d="M348,100 Q346,108 356,108 L444,108 Q454,108 452,100 Q450,94 440,95 L360,95 Q349,94 348,100 Z" fill="url(#glass)" stroke="url(#rim)" stroke-width="1.8"/>
+  <ellipse cx="400" cy="99" rx="48" ry="8" fill="#0B1726" fill-opacity="0.45" stroke="#B5ECFF" stroke-width="1.6" stroke-opacity="0.85"/>
+
+  <!-- Graduation tick marks -->
+  <g stroke="#E6F8FF" stroke-opacity="0.72" stroke-linecap="round">
+    <line x1="364" y1="145" x2="394" y2="145" stroke-width="2"/>
+    <line x1="364" y1="163" x2="380" y2="163" stroke-width="1.3"/>
+    <line x1="364" y1="181" x2="380" y2="181" stroke-width="1.3"/>
+    <line x1="364" y1="199" x2="394" y2="199" stroke-width="2"/>
+    <line x1="364" y1="217" x2="380" y2="217" stroke-width="1.3"/>
+    <line x1="364" y1="235" x2="380" y2="235" stroke-width="1.3"/>
+    <line x1="364" y1="253" x2="394" y2="253" stroke-width="2"/>
+    <line x1="364" y1="271" x2="380" y2="271" stroke-width="1.3"/>
+    <line x1="364" y1="289" x2="380" y2="289" stroke-width="1.3"/>
+    <line x1="364" y1="307" x2="394" y2="307" stroke-width="2"/>
+    <line x1="364" y1="325" x2="380" y2="325" stroke-width="1.3"/>
+    <line x1="364" y1="343" x2="380" y2="343" stroke-width="1.3"/>
+    <line x1="364" y1="361" x2="394" y2="361" stroke-width="2"/>
+    <line x1="364" y1="379" x2="380" y2="379" stroke-width="1.3"/>
+    <line x1="364" y1="397" x2="380" y2="397" stroke-width="1.3"/>
+    <line x1="364" y1="415" x2="394" y2="415" stroke-width="2"/>
+    <line x1="364" y1="433" x2="380" y2="433" stroke-width="1.3"/>
+    <line x1="364" y1="451" x2="380" y2="451" stroke-width="1.3"/>
+  </g>
+</svg>
